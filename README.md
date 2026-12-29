@@ -6,7 +6,7 @@
 
 ![Status](https://img.shields.io/badge/Status-Academic%20Research-345995?style=for-the-badge)
 
-[English](README.md) · [Türkçe](README.tr.md)
+[English](README.md) · [Türkçe](README.tr.md) · [Development log](DEVLOG.md)
 
 </div>
 
