@@ -2,6 +2,10 @@
 
 [Proje tanıtımı](README.tr.md) · [English](DEVLOG.md)
 
+## 31 Aralık 2026 — Veri görselleştirme ve araştırma dokümantasyonu
+
+Mevcut keşifsel analizden FD001 eğitim motorlarının ömür histogramı ve iki dilli Pearson korelasyon grafiği eklendi. Veri setinin yapısı, motor bazında 80/20 geliştirme ayrımı ve betimleyici korelasyonlarla model performansı arasındaki fark belgelendi. Resmî test seti ve yayımlanmamış model sonuçları ayrı tutuldu.
+
 ## 29 Aralık 2026 — Dayanıklılık deneyinin tasarımı
 
 **Araştırma sorusu:** Önemli sensör kanalları kullanılamadığında zaman serisi tahmin modeli nasıl davranır?

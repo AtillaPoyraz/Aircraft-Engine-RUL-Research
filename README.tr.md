@@ -24,13 +24,43 @@ Amaç yeni bir ağ mimarisi iddia etmek veya karmaşık yöntemin mutlaka daha i
 
 ## Araştırma veri seti
 
+[Veri seti dokümantasyonu · NASA Open Data](https://data.nasa.gov/dataset/cmapss-jet-engine-simulated-data)
+
+
 | Başlık | Açıklama |
 | --- | --- |
 | Veri seti | NASA C-MAPSS (Commercial Modular Aero-Propulsion System Simulation), FD001 |
 | Gözlemler | Çok değişkenli simüle turbofan çalışma çevrimleri |
+| FD001 veri seti | 100 geliştirme, 100 bağımsız test motoru; bir çalışma koşulu ve bir arıza modu |
+| Ölçümler | Çevrim başına 21 sensör kanalı ve 3 çalışma ayarı |
+| Geliştirme ayrımı | 80 eğitim / 20 doğrulama motoru (motor bazında ayrım, seed 42) |
 | Girdiler | Yalnızca eğitim verisinde seçilen ve standartlaştırılan sensörler |
 | Hedef | Çalışma çevrimi cinsinden kalan faydalı ömür |
 | Değerlendirme | Motor bazında eğitim/doğrulama ayrımı ve bağımsız resmî test seti |
+
+## Keşifsel veri analizi
+
+Bu grafikler FD001 veri setindeki 80 eğitim motoru üzerinde yürütülen keşifsel analizden alınmıştır; bağımsız test setini veya model performansını göstermez.
+
+### 1. Motor ömrü dağılımı
+
+<div align="center">
+  <img src="assets/fd001-engine-lifetimes.png" alt="80 FD001 eğitim motorunun son çalışma çevrimlerinin histogramı" width="740" />
+</div>
+
+Her sütun, toplam çalışma ömrü belirli bir çevrim aralığına düşen motor sayısını gösterir. Motorların ömürleri farklı olduğu için tek bir sabit ömür varsaymak yerine bozulma davranışını incelemek önemlidir.
+
+### 2. Sensörlerin kalan faydalı ömürle ilişkisi
+
+<div align="center">
+  <img src="assets/fd001-sensor-correlations-tr.svg" alt="FD001 eğitim verisindeki sabit olmayan 15 sensör kanalının RUL ile Pearson korelasyonu" width="880" />
+</div>
+
+- **S11** (r ≈ −0,68) ve **S4** (r ≈ −0,67) RUL ile negatif doğrusal ilişki gösterirken **S12** (r ≈ +0,66) ve **S7** (r ≈ +0,64) pozitif ilişki gösterir.
+- Altı sabit kanal (S1, S5, S10, S16, S18, S19), Pearson korelasyonu sabit değişkenlerde tanımsız olduğundan grafiğe dahil edilmemiştir.
+- Korelasyonlar eğitim gözlemlerinin tamamı üzerinden hesaplanmıştır. Nedensellik, bağımsız sensör önemi veya modelin arızayı tahmin etme başarısı anlamına gelmez.
+
+Arızaya kadar izlenen eğitim motorlarında üst sınır uygulanmamış RUL hedefi, motorun son gözlenen çevriminden mevcut çevrimin çıkarılmasıyla hesaplanır.
 
 ## Araştırma metodolojisi
 
@@ -79,7 +109,7 @@ Tekrarlanabilir deney başlangıç değerleri, tutarlı ön işleme, karşılaş
 
 ## Durum ve sınırlılıklar
 
-Akademik araştırma devam etmektedir. Yukarıdaki metodoloji araştırma deneylerini özetler; nihai sayısal sonuçlar, model sıralamaları, yayımlanmamış tez materyalleri ve deney çıktıları burada yayımlanmaz. Simülasyon veri setindeki performans gerçek uçaklarda veya sertifikalı bakım kararlarında kullanıma uygunluğu kanıtlamaz.
+Akademik araştırma devam etmektedir. Yukarıdaki metodoloji araştırma deneylerini özetler; yalnızca veri setine ilişkin betimleyici grafikler paylaşılır. Nihai sayısal model sonuçları, model sıralamaları, yayımlanmamış tez materyalleri ve deney çıktıları burada yayımlanmaz. Simülasyon veri setindeki performans gerçek uçaklarda veya sertifikalı bakım kararlarında kullanıma uygunluğu kanıtlamaz.
 
 ## Repository hakkında
 

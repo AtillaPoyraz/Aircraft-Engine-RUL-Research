@@ -24,13 +24,43 @@ The goal is to isolate the effect of the masking policy, rather than claim a new
 
 ## Research dataset
 
+[Dataset documentation · NASA Open Data](https://data.nasa.gov/dataset/cmapss-jet-engine-simulated-data)
+
+
 | Aspect | Description |
 | --- | --- |
 | Dataset | NASA C-MAPSS (Commercial Modular Aero-Propulsion System Simulation), FD001 |
 | Observations | Multivariate simulated turbofan operating cycles |
+| FD001 benchmark | 100 development trajectories, 100 independent test trajectories; one operating condition and one fault mode |
+| Measurements | 21 sensor channels and 3 operating settings per cycle |
+| Development split | 80 training engines / 20 validation engines (engine-level split, seed 42) |
 | Inputs | Sensor measurements selected and standardized using training data only |
 | Target | Remaining useful life in operating cycles |
 | Evaluation | Engine-level training/validation separation and an independent official test set |
+
+## Exploratory data analysis
+
+These figures come from the FD001 exploratory analysis of the 80 training engines, not the independent test set. They describe the simulated benchmark and are not model performance results.
+
+### 1. Engine lifetime distribution
+
+<div align="center">
+  <img src="assets/fd001-engine-lifetimes.png" alt="Histogram of final operating cycles across 80 FD001 training engines" width="740" />
+</div>
+
+Each bar counts engines whose observed lifetime falls in a cycle interval. Lifetimes differ across engines; this makes degradation estimation more informative than assuming a single fixed service life.
+
+### 2. Sensor relationship with remaining useful life
+
+<div align="center">
+  <img src="assets/fd001-sensor-correlations-en.svg" alt="Pearson correlation of the fifteen nonconstant FD001 training sensor channels with RUL" width="880" />
+</div>
+
+- **S11** (r ≈ −0.68) and **S4** (r ≈ −0.67) exhibit negative linear association with RUL; **S12** (r ≈ +0.66) and **S7** (r ≈ +0.64) exhibit positive association.
+- Six constant channels (S1, S5, S10, S16, S18, S19) are omitted from the correlation plot because Pearson correlation is undefined for constant variables.
+- These correlations describe pooled training observations. They do not demonstrate causation, independent sensor importance, or a model's ability to predict failure.
+
+For run-to-failure training trajectories, the uncapped RUL target is computed as the engine's final observed cycle minus its current cycle.
 
 ## Research methodology
 
@@ -79,7 +109,7 @@ The research emphasizes repeatable seeds, consistent preprocessing, comparable e
 
 ## Status and limitations
 
-Academic research is ongoing. The methodology above describes the research experiments; final numerical results, model rankings, unpublished thesis materials and experimental artifacts are not published here. Simulated benchmark performance does not establish suitability for real aircraft or certified maintenance decisions.
+Academic research is ongoing. The methodology above describes the research experiments; only descriptive dataset figures are shared. Final numerical model results, model rankings, unpublished thesis materials and experimental artifacts are not published here. Simulated benchmark performance does not establish suitability for real aircraft or certified maintenance decisions.
 
 ## About this repository
 

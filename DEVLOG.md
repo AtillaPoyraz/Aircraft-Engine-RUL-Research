@@ -2,6 +2,10 @@
 
 [Project overview](README.md) · [Türkçe](DEVLOG.tr.md)
 
+## 31 December 2026 — Dataset visualization and research documentation
+
+Added the FD001 training-engine lifetime histogram and a bilingual Pearson correlation chart based on the existing exploratory analysis. The showcase now documents the dataset structure, the engine-level 80/20 development split and the distinction between descriptive correlations and model performance. The official test set and unpublished model results remain separate.
+
 ## 29 December 2026 — Robustness experiment design
 
 **Question:** How does a time-series estimator respond when important sensor channels are unavailable?
